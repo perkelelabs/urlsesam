@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="8" y1="8" x2="120" y2="120">
+      <stop offset="0%" stop-color="#1a1f3c"/>
+      <stop offset="100%" stop-color="#0d1124"/>
+    </linearGradient>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="22" y1="64" x2="54" y2="64">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="branchTop" gradientUnits="userSpaceOnUse" x1="52" y1="64" x2="96" y2="34">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="branchMid" gradientUnits="userSpaceOnUse" x1="52" y1="64" x2="96" y2="64">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="branchBot" gradientUnits="userSpaceOnUse" x1="52" y1="64" x2="96" y2="94">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#bg)" stroke="#334155" stroke-width="3"/>
+
+  <!-- Subtle gate ring -->
+  <circle cx="52" cy="64" r="21" fill="#161d3a" stroke="#f59e0b" stroke-opacity="0.38" stroke-width="2.5"/>
+
+  <!-- Branching paths from sesame portal -->
+  <path d="M 52 64 C 70 64, 72 34, 96 34" fill="none" stroke="url(#branchTop)" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M 52 64 L 96 64" fill="none" stroke="url(#branchMid)" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M 52 64 C 70 64, 72 94, 96 94" fill="none" stroke="url(#branchBot)" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- Incoming link stem -->
+  <path d="M 22 64 L 50 64" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Keyhole / sesame node -->
+  <circle cx="52" cy="64" r="10.5" fill="#f59e0b"/>
+  <circle cx="52" cy="64" r="4.5" fill="#11162e"/>
+
+  <!-- Destination profile nodes -->
+  <circle cx="98" cy="34" r="9" fill="#38bdf8" stroke="#0d1124" stroke-width="2.5"/>
+  <circle cx="98" cy="64" r="9" fill="#a78bfa" stroke="#0d1124" stroke-width="2.5"/>
+  <circle cx="98" cy="94" r="9" fill="#34d399" stroke="#0d1124" stroke-width="2.5"/>
+</svg>

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=URLSesam
+GenericName=URL Router
+Comment=Route links to the right browser or Firefox profile
+Exec=@BIN@ %u
+Icon=io.github.perkelelabs.UrlSesam
+Terminal=false
+Type=Application
+MimeType=x-scheme-handler/http;x-scheme-handler/https;text/html;application/xhtml+xml;
+Categories=Network;WebBrowser;Utility;
+Keywords=url;browser;profile;router;firefox;link;
+StartupNotify=true
+StartupWMClass=io.github.perkelelabs.UrlSesam
