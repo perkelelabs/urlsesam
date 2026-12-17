@@ -33,7 +33,7 @@ Click a link in Slack, Telegram, email, or a terminal on Linux, and it opens in 
 
 - **Modern Firefox Profile Groups + legacy `profiles.ini`:** Reads both Firefox's `Profile Groups/*.sqlite` database (Firefox 138+) and classic `profiles.ini` across native Firefox, Firefox Nightly, Firefox Flatpak, LibreWolf, and Zen Browser, complete with profile names and theme color badges.
 - **Chromium & `.desktop` browser discovery:** Auto-discovers Google Chrome, Chromium, Brave, Vivaldi, and Microsoft Edge profiles via `Local State`, plus all installed `.desktop` browsers (strictly excluding URLSesam itself to prevent loops).
-- **Works everywhere on GNOME / Wayland:** Works identically from native apps, terminals, and sandboxed Flatpak apps (Slack, Telegram, Discord/Vesktop) through `xdg-desktop-portal`, preserving `XDG_ACTIVATION_TOKEN` so the target browser window focuses cleanly.
+- **Works everywhere on GNOME / Wayland:** Works identically from native apps, terminals, and sandboxed Flatpak apps (Slack, Telegram, Discord/Vesktop, Karere) through `xdg-desktop-portal`, preserving `XDG_ACTIVATION_TOKEN` and minting a fresh fallback token via an optional GNOME Shell helper extension (`urlsesam@perkelelabs.com`) when the caller omits one so the target browser window focuses cleanly.
 - **Zero-GTK fast path (`< 5 ms`):** `urlsesam` is a tiny standalone Rust binary (`urlsesam-core` only) that evaluates rules and `exec`s the target directly without loading GTK unless the GUI or Quick Picker is requested.
 - **URL cleaning before matching:** Unwraps redirect wrappers (`google.com/url`, `slack-redir.net`, `l.facebook.com`, `youtube.com/redirect`, Outlook SafeLinks) and optionally strips tracking parameters (`utm_*`, `fbclid`, `gclid`, `gbraid`, `wbraid`, `mc_cid`, `mc_eid`, `igshid`).
 - **Native GTK4/Libadwaita GUI (`urlsesam-app`):**
@@ -84,6 +84,8 @@ git clone https://github.com/perkelelabs/urlsesam.git
 cd urlsesam
 ./install.sh --set-default
 ```
+
+By default on GNOME, `./install.sh` also installs the lightweight `urlsesam@perkelelabs.com` GNOME Shell activation helper extension (`--no-gnome-extension` skips it) so links clicked in apps that omit `XDG_ACTIVATION_TOKEN` still raise the target browser window on Wayland.
 
 ### Local Cargo Build
 

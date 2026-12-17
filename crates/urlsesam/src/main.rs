@@ -3,6 +3,9 @@ use std::os::unix::process::CommandExt;
 use std::path::PathBuf;
 use std::process::{Command, ExitCode};
 
+use urlsesam_core::activation::{
+    DESKTOP_STARTUP_ID_ENV, XDG_ACTIVATION_TOKEN_ENV, mint_missing_activation_token,
+};
 use urlsesam_core::config::{Config, config_path};
 use urlsesam_core::discover::{discover_all, resolve_target_options};
 use urlsesam_core::history::{HistoryEntry, append_history, now_unix};
@@ -101,9 +104,19 @@ fn find_app_binary() -> PathBuf {
     PathBuf::from("urlsesam-app")
 }
 
+fn apply_missing_activation_token(cmd: &mut Command) {
+    if let Some(token) = mint_missing_activation_token() {
+        cmd.env(XDG_ACTIVATION_TOKEN_ENV, &token)
+            .env(DESKTOP_STARTUP_ID_ENV, &token);
+    }
+}
+
 fn exec_app(args: &[String]) -> ExitCode {
     let bin = find_app_binary();
-    let err = Command::new(&bin).args(args).exec();
+    let mut cmd = Command::new(&bin);
+    cmd.args(args);
+    apply_missing_activation_token(&mut cmd);
+    let err = cmd.exec();
     eprintln!("urlsesam: failed to launch {}: {err}", bin.display());
     ExitCode::FAILURE
 }
@@ -157,11 +170,12 @@ fn cmd_open(raw_url: &str) -> ExitCode {
 }
 
 fn exec_direct(program: &str, args: &[String], next_depth: u32) -> ExitCode {
-    // Also set URLSESAM_DEPTH while preserving Wayland activation tokens and session env.
-    let err = Command::new(program)
-        .args(args)
-        .env(URLSESAM_DEPTH_ENV, next_depth.to_string())
-        .exec();
+    // Set URLSESAM_DEPTH and preserve or mint Wayland activation tokens for foreground focus.
+    let mut cmd = Command::new(program);
+    cmd.args(args)
+        .env(URLSESAM_DEPTH_ENV, next_depth.to_string());
+    apply_missing_activation_token(&mut cmd);
+    let err = cmd.exec();
     eprintln!("urlsesam: failed to execute '{program}': {err}");
     ExitCode::FAILURE
 }

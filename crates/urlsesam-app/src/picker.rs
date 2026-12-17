@@ -4,8 +4,12 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 use gtk::gdk;
+use gtk::gio;
 use gtk::glib;
 
+use urlsesam_core::activation::{
+    DESKTOP_STARTUP_ID_ENV, XDG_ACTIVATION_TOKEN_ENV, mint_missing_activation_token,
+};
 use urlsesam_core::config::{Config, Rule, Target, generate_id};
 use urlsesam_core::discover::{TargetOption, discover_all, resolve_target_options};
 use urlsesam_core::router::{
@@ -165,6 +169,7 @@ pub fn build_picker_window(app: &adw::Application, raw_url: &str) -> adw::Applic
     window.set_content(Some(&toolbar));
 
     let state = Rc::new(RefCell::new((config, discovered, options)));
+    let display = gtk::prelude::WidgetExt::display(&window);
     let app_c = app.clone();
     cancel_btn.connect_clicked(move |_| {
         app_c.quit();
@@ -174,6 +179,7 @@ pub fn build_picker_window(app: &adw::Application, raw_url: &str) -> adw::Applic
         let state = state.clone();
         let app = app.clone();
         let remember = remember_check.clone();
+        let display = display.clone();
         let raw_url = raw_url.to_string();
         let final_url = final_url.clone();
         let host = host.clone();
@@ -216,11 +222,14 @@ pub fn build_picker_window(app: &adw::Application, raw_url: &str) -> adw::Applic
             );
             if let LaunchPlan::DirectCommand { program, args } = decision.plan {
                 let next_depth = current_depth().saturating_add(1);
-                if let Err(e) = Command::new(&program)
-                    .args(&args)
-                    .env(URLSESAM_DEPTH_ENV, next_depth.to_string())
-                    .spawn()
-                {
+                let mut cmd = Command::new(&program);
+                cmd.args(&args)
+                    .env(URLSESAM_DEPTH_ENV, next_depth.to_string());
+                if let Some(token) = picker_activation_token(&display) {
+                    cmd.env(XDG_ACTIVATION_TOKEN_ENV, &token)
+                        .env(DESKTOP_STARTUP_ID_ENV, &token);
+                }
+                if let Err(e) = cmd.spawn() {
                     eprintln!("urlsesam-app: failed to launch {program}: {e}");
                 }
             }
@@ -265,4 +274,13 @@ pub fn build_picker_window(app: &adw::Application, raw_url: &str) -> adw::Applic
     window.add_controller(key_ctrl);
 
     window
+}
+
+fn picker_activation_token(display: &gdk::Display) -> Option<String> {
+    let ctx = display.app_launch_context();
+    let gdk_token = ctx
+        .startup_notify_id(gio::AppInfo::NONE, &[])
+        .map(|s| s.to_string())
+        .filter(|s| !s.trim().is_empty());
+    gdk_token.or_else(mint_missing_activation_token)
 }

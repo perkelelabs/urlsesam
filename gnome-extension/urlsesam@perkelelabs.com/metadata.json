@@ -1,0 +1,15 @@
+{
+  "uuid": "urlsesam@perkelelabs.com",
+  "name": "URLSesam Activation Helper",
+  "description": "Mints Wayland xdg-activation tokens for URLSesam when apps open links without one, so the target browser focuses cleanly.",
+  "shell-version": [
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
+  "url": "https://github.com/perkelelabs/urlsesam",
+  "version-name": "0.1.0"
+}

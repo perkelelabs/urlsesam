@@ -1,9 +1,14 @@
+pub mod activation;
 pub mod config;
 pub mod discover;
 pub mod history;
 pub mod router;
 pub mod system;
 pub mod url_clean;
+
+pub use activation::{
+    DESKTOP_STARTUP_ID_ENV, XDG_ACTIVATION_TOKEN_ENV, mint_missing_activation_token,
+};
 
 pub use config::{Config, CustomTarget, Rule, Target, UrlProcessing};
 pub use discover::{
